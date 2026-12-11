@@ -412,7 +412,11 @@ QList<QVersitDocument> ContactsBackend::convertVCardListToVersitDocumentList(con
         QList<QVersitDocument> results = versitReader.results();
         if (results.size() == 0) {
             qCWarning(lcSyncMLPlugin) << "Unable to convert vCard to versit document:" << versitReader.error() << ":";
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+            QStringList erroneousVCardLines = modifiedVCard.split('\n', Qt::KeepEmptyParts);
+#else
             QStringList erroneousVCardLines = modifiedVCard.split('\n', QString::KeepEmptyParts);
+#endif
             Q_FOREACH(QString line, erroneousVCardLines) {
                 if (line.contains(':') || line.trimmed().isEmpty()) {
                     line.replace('\r', "<CR>");
@@ -529,9 +533,17 @@ void ContactsBackend::getSpecifiedContactIds(const QContactChangeLogFilter::Even
         // QSet does not allow duplicates, thus transforming QList to QSet and back
         // again will remove any duplicate items in the original QList.
     int originalIdCount = strIdList.size ();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    QSet<QString> idSet(strIdList.begin(), strIdList.end());
+#else
     QSet<QString> idSet = strIdList.toSet ();
+#endif
     int idCountAfterDupRemoval = idSet.size ();
+#if QT_VERSION >= QT_VERSION_CHECK(5, 14, 0)
+    strIdList = QList<QString>(idSet.begin(), idSet.end());
+#else
     strIdList = idSet.toList ();
+#endif
 
     qCDebug(lcSyncMLPlugin) << "Item IDs found (returned / incl. duplicates): " << idCountAfterDupRemoval << "/" << originalIdCount;
 
