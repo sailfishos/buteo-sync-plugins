@@ -699,8 +699,6 @@ bool ContactStorage::doUninitItemAnalysis()
 
     // ** Store the snapshot to the database
 
-    QTime timer;
-    timer.start();
     QList<QString> intIds = iSnapshot.keys();
 
     QList<QString> ids;

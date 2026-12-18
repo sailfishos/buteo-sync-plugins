@@ -324,7 +324,7 @@ void SyncMLClient::receiveItemProcessed(
 		db = Sync::REMOTE_DATABASE;
 	}
 
-        if( iCommittedItems == aCommittedItems )
+        if( iCommittedItems == (quint32)aCommittedItems )
         {
             QMapIterator<QString,ReceivedItemDetails> itr(receivedItems);
             while( itr.hasNext() )
@@ -827,6 +827,7 @@ DataSync::SyncDirection SyncMLClient::resolveSyncDirection(
 DataSync::ConflictResolutionPolicy SyncMLClient::resolveConflictResolutionPolicy(
 		const DataSync::SyncInitiator& aInitiator) {
 	FUNCTION_CALL_TRACE(lcSyncMLPluginTrace);
+	Q_UNUSED(aInitiator)
 
 	Buteo::SyncProfile::ConflictResolutionPolicy crPolicyFromProfile =
 			iProfile.conflictResolutionPolicy();

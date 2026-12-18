@@ -80,7 +80,7 @@ bool ContactBuilder::mergeImportIntoImport(QContact &, QContact &, bool *erase)
 }
 
 // don't allow de-duplication of contacts in the import list.
-int ContactBuilder::previousDuplicateIndex(QList<QContact> &, QContact &, int)
+int ContactBuilder::previousDuplicateIndex(QList<QContact> &, int)
 {
     return -1;
 }

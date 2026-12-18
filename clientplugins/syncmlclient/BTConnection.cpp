@@ -192,7 +192,7 @@ QString BTConnection::connectDevice( const QString& aBTAddress, const QString& a
         qCDebug(lcSyncMLPlugin) << "Create Paired Device :" << aBTAddress << "Path :" << pathReply.value().path();
             QDBusReply<QDBusObjectPath> reply =
                 adapterInterface.call(QLatin1String( CREATE_PAIRED_DEVICE ),
-                        aBTAddress, qVariantFromValue(pathReply.value()), QString());
+                        aBTAddress, QVariant::fromValue(pathReply.value()), QString());
         if( !reply.isValid() ) {
             qCCritical(lcSyncMLPlugin) << "Pairing failed Reason:" << reply.error();
         }

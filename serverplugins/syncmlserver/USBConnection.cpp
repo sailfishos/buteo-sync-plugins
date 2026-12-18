@@ -426,6 +426,7 @@ void
 USBConnection::handleUSBError (int fd)
 {
     FUNCTION_CALL_TRACE(lcSyncMLPluginTrace);
+    Q_UNUSED (fd);
 
     qCDebug(lcSyncMLPlugin) << "Error in USB connection";
 

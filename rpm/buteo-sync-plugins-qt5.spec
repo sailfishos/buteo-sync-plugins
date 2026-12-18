@@ -29,8 +29,50 @@ BuildRequires: doxygen
 %description
 %{summary}.
 
+%package devel
+Requires: %{name} = %{version}-%{release}
+Summary: Development files for %{name}
+
+%description devel
+%{summary}.
+
+%package doc
+Summary: Documentation for %{name}
+
+%description doc
+%{summary}.
+
+%package tests
+Summary: Tests for %{name}
+Requires: %{name} = %{version}-%{release}
+Requires: blts-tools
+
+%description tests
+%{summary}.
+
+%package -n buteo-service-memotoo
+Summary: Memotoo service description for Buteo SyncML
+Requires: %{name} = %{version}
+
+%description -n buteo-service-memotoo
+%{summary}.
+
+%prep
+%setup -q -n %{name}-%{version}
+
+%build
+%qmake5 "VERSION=%{version}"
+%make_build
+
+%install
+make INSTALL_ROOT=%{buildroot} install
+rm -f %{buildroot}/%{_sysconfdir}/buteo/profiles/sync/switch.xml
+
+%post -p /sbin/ldconfig
+%postun -p /sbin/ldconfig
+
 %files
-%defattr(-,root,root,-)
+%license COPYING
 %config %{_sysconfdir}/buteo/xml/*.xml
 %config %{_sysconfdir}/buteo/profiles/server/*.xml
 %config %{_sysconfdir}/buteo/profiles/client/*.xml
@@ -42,68 +84,17 @@ BuildRequires: doxygen
 %{_libdir}/buteo-plugins-qt5/*.so
 %{_libdir}/*.so.*
 
-%package devel
-Requires: %{name} = %{version}-%{release}
-Summary: Development files for %{name}
-
-%description devel
-%{summary}.
-
 %files devel
-%defattr(-,root,root,-)
 %{_includedir}/*
 %{_libdir}/*.so
 %{_libdir}/*.prl
 %{_libdir}/pkgconfig/*.pc
 
-%package doc
-Summary: Documentation for %{name}
-
-%description doc
-%{summary}.
-
 %files doc
-%defattr(-,root,root,-)
 %{_docdir}/sync-app-doc
 
-
-%package tests
-Summary: Tests for %{name}
-Requires: %{name} = %{version}-%{release}
-Requires: blts-tools
-
-%description tests
-%{summary}.
-
 %files tests
-%defattr(-,root,root,-)
 /opt/tests/buteo-sync-plugins
 
-
-%package -n buteo-service-memotoo
-Summary: Memotoo service description for Buteo SyncML
-Requires: %{name} = %{version}
-
-%description -n buteo-service-memotoo
-%{summary}.
-
 %files -n buteo-service-memotoo
-%defattr(-,root,root,-)
 %config %{_sysconfdir}/buteo/profiles/sync/memotoo.com.xml
-
-%prep
-%setup -q -n %{name}-%{version}
-
-
-%build
-%qmake5 "VERSION=%{version}"
-make %{?_smp_mflags}
-
-
-%install
-make INSTALL_ROOT=%{buildroot} install
-rm -f %{buildroot}/%{_sysconfdir}/buteo/profiles/sync/switch.xml
-
-
-%post -p /sbin/ldconfig
-%postun -p /sbin/ldconfig

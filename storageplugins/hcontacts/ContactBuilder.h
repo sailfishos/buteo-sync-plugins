@@ -43,7 +43,7 @@ public:
 
     // no-op functions:
     bool mergeImportIntoImport(QContact &, QContact &, bool *erase);
-    int previousDuplicateIndex(QList<QContact> &, QContact &, int);
+    int previousDuplicateIndex(QList<QContact> &, int);
 };
 
 #endif

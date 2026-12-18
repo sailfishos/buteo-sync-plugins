@@ -11,9 +11,12 @@ isEmpty(DOXYGEN_BIN) {
 }
 doc.depends = FORCE
 
-# Install rules
-htmldocs.files = ../doc/html/*
-htmldocs.path = /${DEB_DESTDIR}/usr/share/doc/sync-app-doc
-htmldocs.CONFIG += no_check_exist
+PRE_TARGETDEPS += doc
+QMAKE_EXTRA_TARGETS = doc
 
-INSTALLS += htmldocs
+# work around newer qmake versions not able to install wildcard names
+install_docs.path = /usr/share/doc/
+install_docs.extra = cp -r $$PWD/html $(INSTALL_ROOT)$$install_docs.path/sync-app-doc
+install_docs.depends = doc
+
+INSTALLS += install_docs
